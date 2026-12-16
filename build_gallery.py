@@ -7,12 +7,15 @@ CST = timezone(timedelta(hours=8))
 RAW = "https://raw.githubusercontent.com/MiuWaiban"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 
-# 分类：图册 / 地图 / 天文 / 谜题
+# 分类：图册 / 地图 / 天文 / 谜题 / 知识
 # 每条来源：(仓库, 路径正则(捕获组1=日期, 组2=子类型或空), {子类型: (标签, 分类)} 或固定 (标签, 分类))
 SOURCES = [
     ("daily-picture", r"pictures/(\d{4}-\d{2}-\d{2})-(nasa|bing|cloud)\.jpg$",
      {"nasa": ("NASA 天文图", "图册"), "bing": ("Bing 壁纸", "图册"), "cloud": ("卫星云图", "图册")}),
-    ("daily-art", r"art/\d{4}/\d{2}/(\d{4}-\d{2}-\d{2})\.(?:jpg|gif|png)$", ("程序画", "图册")),
+    ("daily-picture", r"cloud-anim/(\d{4}-\d{2}-\d{2})\.gif$", ("云图动画", "地图")),
+    ("daily-art", r"art/\d{4}/\d{2}/(\d{4}-\d{2}-\d{2})\.(?:jpg|png|gif)$", ("程序画", "图册")),
+    ("daily-art", r"wallpapers/(\d{4}-\d{2})-desktop\.jpg$", ("月历壁纸", "图册")),
+    ("solar-term", r"cards/(\d{4}-\d{2}-\d{2})\.png$", ("节气卡", "知识")),
     ("daily-map-projection", r"maps/\d{4}/\d{2}/(\d{4}-\d{2}-\d{2})\.(?:jpg|png)$", ("地图投影", "地图")),
     ("daily-terrain", r"terrain/\d{4}/\d{2}/(\d{4}-\d{2}-\d{2})\.(?:jpg|png)$", ("地形山水", "地图")),
     ("quake-world", r"maps/(\d{4}-\d{2}-\d{2})\.(?:png|jpg)$", ("强震地图", "地图")),
@@ -20,7 +23,7 @@ SOURCES = [
     ("daily-sky", r"moon/(\d{4}-\d{2}-\d{2})\.(?:png|jpg)$", ("月相图", "天文")),
     ("daily-puzzle", r"puzzles/\d{4}/\d{2}/(\d{4}-\d{2}-\d{2})\.(?:png|jpg)$", ("每日谜题", "谜题")),
 ]
-CATEGORIES = ["图册", "地图", "天文", "谜题"]
+CATEGORIES = ["图册", "地图", "天文", "谜题", "知识"]
 
 def api(path):
     req = urllib.request.Request("https://api.github.com" + path, headers={
@@ -125,7 +128,7 @@ def main():
             )
         parts.append("</div></section>")
     parts.append(
-        f"<footer>图片来源：NASA 每日天文图、Bing 每日壁纸、向日葵气象卫星云图、程序画、地图投影、地形山水、"
+        f"<footer>图片来源：NASA 每日天文图、Bing 每日壁纸、向日葵气象卫星云图与云图动画、程序画、月历壁纸、节气卡、地图投影、地形山水、"
         f"全球强震地图、星图、月相图与每日谜题（谜题答案在谜题仓库内）。"
         f"本页每日自动更新，最近生成于 {now:%Y-%m-%d %H:%M}（北京时间）。</footer>"
     )
