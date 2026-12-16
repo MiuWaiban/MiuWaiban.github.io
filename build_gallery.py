@@ -16,7 +16,7 @@ SOURCES = [
     ("daily-map-projection", r"maps/\d{4}/\d{2}/(\d{4}-\d{2}-\d{2})\.(?:jpg|png)$", ("地图投影", "地图")),
     ("daily-terrain", r"terrain/\d{4}/\d{2}/(\d{4}-\d{2}-\d{2})\.(?:jpg|png)$", ("地形山水", "地图")),
     ("quake-world", r"maps/(\d{4}-\d{2}-\d{2})\.(?:png|jpg)$", ("强震地图", "地图")),
-    ("daily-starmap", r"sky/\d{4}/\d{2}/(\d{4}-\d{2}-\d{2})\.(?:png|jpg)$", ("当晚星图", "天文")),
+    ("daily-sky", r"sky/\d{4}/\d{2}/(\d{4}-\d{2}-\d{2})\.(?:png|jpg)$", ("当晚星图", "天文")),
     ("daily-sky", r"moon/(\d{4}-\d{2}-\d{2})\.(?:png|jpg)$", ("月相图", "天文")),
     ("daily-puzzle", r"puzzles/\d{4}/\d{2}/(\d{4}-\d{2}-\d{2})\.(?:png|jpg)$", ("每日谜题", "谜题")),
 ]
